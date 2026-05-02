@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Status</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            background: #020617;
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .card {
+            display: inline-block;
+            background: #0f172a;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.2);
+        }
+
+        h1 {
+            color: #22c55e;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            background: #22c55e;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Status do Envio</h1>
+
+    <p id="contador">Carregando...</p>
+    <p id="final"></p>
+
+    <button onclick="window.location.href='/'">Voltar</button>
+</div>
+
+<script>
+async function atualizar() {
+    const res = await fetch('/progresso')
+    const data = await res.json()
+
+    document.getElementById('contador').innerText =
+        `Enviados: ${data.enviados} / ${data.total}`
+
+    if (data.status === "finalizado") {
+        document.getElementById('final').innerText =
+            "✅ Todos os emails foram enviados!"
+    } else if (data.status === "erro") {
+        document.getElementById('final').innerText =
+            "❌ Erro ao enviar"
+    } else {
+        setTimeout(atualizar, 1000)
+    }
+}
+
+atualizar()
+</script>
+
+</body>
+</html>
